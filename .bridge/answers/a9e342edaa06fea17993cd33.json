@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "check_policy", "args_json": "{\"query\": \"dispute for unauthorized fraud charge eligibility\"}"}, "model": "sonnet"}

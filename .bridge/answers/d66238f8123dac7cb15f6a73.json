@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "check_policy", "args_json": "{\"query\": \"fraud dispute for a charge the customer did not make\"}"}, "model": "sonnet"}

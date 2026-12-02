@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "escalate", "args_json": "{\"reason\": \"Customer requests refund of $39.00 late payment fee (T6001), but the account is flagged for fraud review; refunds and disputes are blocked, so escalating to the fraud team.\", \"priority\": \"normal\"}", "message": ""}, "model": "sonnet"}

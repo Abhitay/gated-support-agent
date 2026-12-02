@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "check_policy", "args_json": "{\"query\": \"fraud dispute eligibility for a posted purchase the customer did not make\"}", "message": ""}, "model": "sonnet"}

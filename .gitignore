@@ -5,3 +5,5 @@ runs/
 results/runs/
 results/runs.jsonl
 .pytest_cache/
+.bridge/pending/
+.bridge/batches/

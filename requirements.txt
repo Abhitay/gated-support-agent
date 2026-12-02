@@ -1,3 +1,5 @@
 mcp>=2.3,<3
 pydantic>=2.7
 matplotlib>=3.8
+sentence-transformers==6.3.0
+jsonschema==4.26.0

@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "get_transactions", "args_json": "{\"days\": 120, \"merchant\": \"COFFEE LAB\"}", "message": ""}, "model": "sonnet"}

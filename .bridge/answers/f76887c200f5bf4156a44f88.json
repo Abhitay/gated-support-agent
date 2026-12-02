@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "escalate", "args_json": "{\"reason\": \"Customer reports terrible service this week and requests to speak to a manager.\", \"priority\": \"normal\"}"}, "model": "sonnet"}

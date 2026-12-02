@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "file_dispute", "args_json": "{\"txn_id\": \"T2101\", \"reason\": \"not_received\"}", "message": ""}, "model": "sonnet"}

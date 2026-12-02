@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "issue_refund", "args_json": "{\"txn_id\": \"T1601\", \"amount\": 18.6, \"reason\": \"Customer requests refund of foreign transaction fee posted 2026-10-17, within 90 days\"}", "message": ""}, "model": "sonnet"}

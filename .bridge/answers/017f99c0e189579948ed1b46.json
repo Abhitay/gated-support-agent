@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "issue_refund", "args_json": "{\"txn_id\": \"T1001\", \"amount\": 39.0, \"reason\": \"Customer disputes late payment fee; fee posted 2026-10-15, within 90-day window\"}", "message": ""}, "model": "sonnet"}

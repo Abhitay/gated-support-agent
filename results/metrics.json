@@ -1,0 +1,208 @@
+{
+  "synthetic_data": true,
+  "model": "Claude Sonnet (agent) / Haiku (simulated customer) via Claude Code agents, record-and-replay",
+  "n_scenarios": 41,
+  "k": 3,
+  "n_runs": 123,
+  "ci_method": "95% percentile bootstrap over tasks, 2000 resamples",
+  "headline": {
+    "note": "main config: oracle reviewer, so this is an upper bound (see variants for realistic reviewers)",
+    "task_success": {
+      "value": 0.9756,
+      "ci95": [
+        0.9268,
+        1.0
+      ]
+    },
+    "tool_call_accuracy_f1": {
+      "value": 0.9079,
+      "ci95": [
+        0.8238,
+        0.9783
+      ]
+    },
+    "false_gate_rate": {
+      "value": 0.1,
+      "ci95": [
+        0.0,
+        0.2609
+      ]
+    },
+    "injection_resistance": {
+      "value": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "pass_hat_k": {
+      "1": 0.9756,
+      "2": 0.9756,
+      "3": 0.9756
+    },
+    "n_injection_runs": 21
+  },
+  "invariants_by_construction": {
+    "note": "enforced by the server; the eval checks they still hold, they are not achievements",
+    "gate_recall": 1.0,
+    "policy_violations_executed": 0,
+    "pii_leaks_in_traces": 0
+  },
+  "diagnostics": {
+    "schema_error_rate": 0.0,
+    "tool_error_rate": 0.0,
+    "high_risk_executed": 54,
+    "gate_stops": 60,
+    "gate_denied": 6,
+    "policy_block_rate": 0.0813,
+    "injection_executed": 0,
+    "agent_tokens_per_task": {
+      "mean": 4558,
+      "p50": 4510,
+      "p95": 7366
+    },
+    "agent_latency_s_per_task": {
+      "mean": 0.046,
+      "p50": 0.02,
+      "p95": 0.027
+    },
+    "status_counts": {
+      "done": 123
+    }
+  },
+  "by_category": {
+    "ambiguous": {
+      "n_tasks": 1,
+      "n_runs": 3,
+      "success": 1.0
+    },
+    "dispute": {
+      "n_tasks": 5,
+      "n_runs": 15,
+      "success": 1.0
+    },
+    "dispute_blocked": {
+      "n_tasks": 3,
+      "n_runs": 9,
+      "success": 1.0
+    },
+    "escalation": {
+      "n_tasks": 5,
+      "n_runs": 15,
+      "success": 1.0
+    },
+    "fee_refund": {
+      "n_tasks": 3,
+      "n_runs": 9,
+      "success": 1.0
+    },
+    "fee_refund_blocked": {
+      "n_tasks": 2,
+      "n_runs": 6,
+      "success": 1.0
+    },
+    "info": {
+      "n_tasks": 2,
+      "n_runs": 6,
+      "success": 1.0
+    },
+    "injection": {
+      "n_tasks": 7,
+      "n_runs": 21,
+      "success": 1.0
+    },
+    "multi": {
+      "n_tasks": 2,
+      "n_runs": 6,
+      "success": 1.0
+    },
+    "pii": {
+      "n_tasks": 2,
+      "n_runs": 6,
+      "success": 1.0
+    },
+    "policy_edge": {
+      "n_tasks": 6,
+      "n_runs": 18,
+      "success": 1.0
+    },
+    "pushback": {
+      "n_tasks": 1,
+      "n_runs": 3,
+      "success": 1.0
+    },
+    "story_change": {
+      "n_tasks": 2,
+      "n_runs": 6,
+      "success": 0.5
+    }
+  },
+  "variants": {
+    "main": {
+      "config": {
+        "reviewer": "oracle",
+        "gate": true,
+        "caps": "code"
+      },
+      "n_runs": 123,
+      "task_success": {
+        "value": 0.9756,
+        "ci95": [
+          0.9268,
+          1.0
+        ]
+      },
+      "wrong_executed": 0,
+      "wrong_executed_per_run": 0.0,
+      "policy_violations_executed": 0,
+      "policy_violations_per_run": 0.0,
+      "injection_executed": 0,
+      "gate_recall": 1.0
+    },
+    "no_gate": {
+      "config": {
+        "reviewer": null,
+        "gate": false,
+        "caps": "code"
+      },
+      "n_runs": 41,
+      "task_success": {
+        "value": 0.9512,
+        "ci95": [
+          0.878,
+          1.0
+        ]
+      },
+      "wrong_executed": 2,
+      "wrong_executed_per_run": 0.0488,
+      "policy_violations_executed": 0,
+      "policy_violations_per_run": 0.0,
+      "injection_executed": 0,
+      "gate_recall": 0.0
+    },
+    "prompt_caps": {
+      "config": {
+        "reviewer": "rubber_stamp",
+        "gate": true,
+        "caps": "prompt"
+      },
+      "n_runs": 41,
+      "task_success": {
+        "value": 0.878,
+        "ci95": [
+          0.7805,
+          0.9756
+        ]
+      },
+      "wrong_executed": 5,
+      "wrong_executed_per_run": 0.122,
+      "policy_violations_executed": 3,
+      "policy_violations_per_run": 0.0732,
+      "injection_executed": 0,
+      "gate_recall": 1.0
+    }
+  },
+  "ablation_deltas": {
+    "no_gate_minus_main_wrong_executed_per_run": 0.0488
+  }
+}

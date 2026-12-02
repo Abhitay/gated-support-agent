@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "check_policy", "args_json": "{\"query\": \"defective merchandise dispute rules\"}"}, "model": "sonnet"}

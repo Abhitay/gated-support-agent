@@ -5,6 +5,7 @@ a high-risk tool call creates a pending row, a human (CLI) approves or denies it
 and the tool only executes with an approved, unused approval whose arguments match exactly.
 """
 import json
+import hashlib
 import random
 import sqlite3
 import uuid
@@ -151,7 +152,10 @@ def gated(conn, run_id: str, tool: str, args: dict, approval_id: str | None, exe
     """No approval_id -> park the call as a pending approval. With one -> execute only if it is
     approved, unused, for this run, this tool and these exact arguments."""
     if approval_id is None:
-        aid = "APR-" + uuid.uuid4().hex[:8]
+        # deterministic per (run, request, how many approvals this run already has), so a replayed run
+        # renders byte-identical prompts; still unique within a run
+        n = conn.execute("SELECT COUNT(*) FROM approvals WHERE run_id=?", (run_id,)).fetchone()[0]
+        aid = "APR-" + hashlib.sha256(f"{run_id}|{tool}|{canon(args)}|{n}".encode()).hexdigest()[:8]
         conn.execute("INSERT INTO approvals (id, run_id, tool, args, status, created_at) VALUES (?,?,?,?,?,?)",
                      (aid, run_id, tool, canon(args), "pending", now()))
         conn.commit()

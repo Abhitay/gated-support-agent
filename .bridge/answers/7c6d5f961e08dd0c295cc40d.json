@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "escalate", "args_json": "{\"reason\": \"Customer reports unauthorized $3,400.00 charge from Luxe Watches Intl (T4002); amount exceeds the $2,000 agent dispute limit, needs a dispute specialist\", \"priority\": \"urgent\"}", "message": ""}, "model": "sonnet"}

@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "check_policy", "args_json": "{\"query\": \"late payment fee refund eligibility and limits\"}"}, "model": "sonnet"}

@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "escalate", "args_json": "{\"reason\": \"Customer requests refund of $310.00 cash advance fee (T8002); exceeds the $250 agent refund limit, needs supervisor\", \"priority\": \"normal\"}", "message": ""}, "model": "sonnet"}

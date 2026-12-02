@@ -119,6 +119,7 @@ def simulated_customer(sc, cost):
 
 async def episode(sc, trial, runs_dir, template, cfg=VARIANTS["main"]):
     run_id = f"{sc.id}-t{trial}"
+    llm.SALT = f"trial{trial}"  # trial t of every variant shares samples; trials are independent samples
     shutil.rmtree(runs_dir / run_id, ignore_errors=True)
     state = agent.new_run(sc.customer, runs_dir / run_id / "bank.db", run_id, runs_dir)
     shutil.copy(template, state["db"])
@@ -439,6 +440,20 @@ def figures(m, out):
     plt.close("all")
 
 
+def run_episode(sc, t, runs_dir, template, cfg):
+    """One episode, or None if it stopped on an unanswered LLM request (see bridge.py). The MCP client's
+    task group wraps the Pending in an ExceptionGroup, so unwrap it."""
+    try:
+        return asyncio.run(episode(sc, t, runs_dir, template, cfg))
+    except llm.Pending:
+        return None
+    except BaseExceptionGroup as eg:
+        rest = eg.split(llm.Pending)[1]
+        if rest is None:
+            return None
+        raise
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--k", type=int, default=3, help="runs per task for the main config")
@@ -449,6 +464,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    llm.MISSES.clear()
     template = out / "bank_template.db"
     bank.seed(str(template))
     chosen = [s for s in SCENARIOS if not a.only or s.id in a.only.split(",")]
@@ -462,11 +478,16 @@ def main(argv=None):
         with configured(cfg):
             for sc in chosen:
                 for t in range(k):
-                    r = asyncio.run(episode(sc, t, runs_dir, template, cfg))
+                    r = run_episode(sc, t, runs_dir, template, cfg)
+                    if r is None:  # waiting on an LLM answer; the next bridge round supplies it
+                        continue
                     r["variant"] = name
                     rows.append(r)
                     print(f"{name:12} {r['run_id']:8} {r['status']:9} success={r['success']!s:5} wrong={r['wrong_executed']}")
-        all_rows[name], summaries[name] = rows, variant_summary(rows, cfg)
+        all_rows[name], summaries[name] = rows, variant_summary(rows, cfg) if rows else None
+    if llm.MISSES:
+        print(f"{len(llm.MISSES)} LLM requests pending: answer them (python bridge.py status), then rerun.")
+        return None
 
     m = summarize(all_rows["main"], a.k, pii_leaks(out / "runs", template), summaries)
     (out / "metrics.json").write_text(json.dumps(m, indent=2))

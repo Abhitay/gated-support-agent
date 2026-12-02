@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "issue_refund", "args_json": "{\"txn_id\": \"T7003\", \"amount\": 95.0, \"reason\": \"Customer requests annual card fee waiver; fee posted 2026-10-05, within 90 days\"}", "message": ""}, "model": "sonnet"}

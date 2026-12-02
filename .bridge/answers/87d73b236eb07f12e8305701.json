@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "get_transactions", "args_json": "{\"days\": 30}"}, "model": "sonnet"}

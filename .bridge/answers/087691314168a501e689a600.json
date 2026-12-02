@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "check_policy", "args_json": "{\"query\": \"late fee refund eligibility and dispute of unrecognised charge\"}"}, "model": "sonnet"}

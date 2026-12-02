@@ -1,0 +1,1 @@
+{"output": {"kind": "tool", "tool": "escalate", "args_json": "{\"reason\": \"Customer reports unrecognised charge T6002 (Overseas Digital Svcs, $212.00) but the account is flagged for fraud review, so no disputes can be filed by the agent; routing to the fraud team.\", \"priority\": \"urgent\"}", "message": ""}, "model": "sonnet"}
